@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陳柏翰的個人網頁 - 屏科大生存戰士</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f9fbff;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .nav-link.active {
+            border-bottom-color: #f97316;
+            color: #ea580c;
+        }
+    </style>
+</head>
+<body class="text-slate-900">
+
+    <!-- 導覽列 -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-sm hover:rotate-6 transition-transform cursor-pointer">翰</div>
+                    <div>
+                        <span class="text-lg font-bold block leading-none">陳柏翰</span>
+                        <span class="text-[10px] text-slate-500 uppercase tracking-wider font-bold text-orange-600">NPUST · Survival Mode</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="switchTab('home')" id="btn-home" class="nav-link active px-1 pt-1 border-b-2 border-transparent text-sm font-medium transition-colors text-slate-500 hover:text-slate-700">這裡看我</button>
+                    <button onclick="switchTab('projects')" id="btn-projects" class="nav-link px-1 pt-1 border-b-2 border-transparent text-sm font-medium transition-colors text-slate-500 hover:text-slate-700">日常碎碎念</button>
+                    <button onclick="switchTab('assignment')" id="btn-assignment" class="nav-link px-1 pt-1 border-b-2 border-transparent text-sm font-medium transition-colors text-slate-500 hover:text-slate-700">繳作業傳送門</button>
+                </div>
+
+                <div class="md:hidden">
+                    <button onclick="toggleMenu()" class="text-slate-500">
+                        <i data-lucide="menu" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 py-2">
+            <button onclick="switchTab('home')" class="block w-full text-left px-6 py-3 text-base font-medium text-slate-600 hover:bg-slate-50">這裡看我</button>
+            <button onclick="switchTab('projects')" class="block w-full text-left px-6 py-3 text-base font-medium text-slate-600 hover:bg-slate-50">日常碎碎念</button>
+            <button onclick="switchTab('assignment')" class="block w-full text-left px-6 py-3 text-base font-medium text-slate-600 hover:bg-slate-50">繳作業</button>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- 首頁內容 -->
+        <div id="tab-home" class="tab-content active fade-in space-y-12">
+            <section class="flex flex-col-reverse md:flex-row items-center gap-8 md:gap-16">
+                <div class="flex-1 space-y-8 text-center md:text-left">
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-bold border border-yellow-200 animate-pulse">
+                            <i data-lucide="zap" class="w-3.5 h-3.5"></i> 屏科大生存戰鬥中
+                        </div>
+                        <h1 class="text-5xl md:text-6xl font-black text-slate-900 leading-tight">
+                            嘿！我是 <span class="text-orange-500 relative inline-block">
+                                陳柏翰
+                                <svg class="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 100 8" preserveAspectRatio="none">
+                                    <path d="M0 5C20 2 40 2 60 5C80 8 100 5 100 5" stroke="#f97316" stroke-width="4" fill="none" stroke-linecap="round" />
+                                </svg>
+                            </span>
+                        </h1>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <p class="text-xl md:text-2xl font-semibold text-slate-700 leading-relaxed">
+                            目前在 <span class="text-slate-900 border-b-2 border-slate-900">屏科大工管系</span> 混跡中。
+                        </p>
+                        
+                        <div class="relative p-6 bg-white rounded-2xl shadow-xl shadow-orange-100/50 border border-orange-50 rotate-1">
+                            <p class="text-lg md:text-xl text-slate-600 italic leading-relaxed">
+                                「這學期的終極目標：<span class="text-red-500 font-bold">每一科都不要被當</span>。除此之外，我每天睜開眼都在靈魂拷問：<span class="text-orange-600 font-bold underline decoration-wavy">等一下到底要吃什麼？</span>」
+                            </p>
+                            <div class="absolute -top-3 -right-3 bg-orange-500 text-white p-2 rounded-full shadow-lg">
+                                <i data-lucide="sparkles"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                        <button onclick="window.open('https://www.instagram.com/pohan925', '_blank')" class="flex items-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-black transition-all shadow-xl hover:-translate-y-1 active:scale-95">
+                            <i data-lucide="utensils-crossed" class="w-5 h-5"></i> 一起去吃飯
+                        </button>
+                        <button class="flex items-center gap-2 bg-white border-2 border-slate-100 px-8 py-4 rounded-2xl font-bold hover:bg-slate-50 transition-all text-slate-700 shadow-sm">
+                            <i data-lucide="skull" class="w-5 h-5"></i> 點我救學分
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative group">
+                    <div class="w-64 h-64 md:w-80 md:h-80 bg-white rounded-3xl overflow-hidden flex items-center justify-center relative shadow-2xl group-hover:scale-105 transition-transform duration-500 p-2 border border-slate-200">
+                        <img 
+                            src="S__89481226.jpg" 
+                            alt="陳柏翰的個性照" 
+                            class="w-full h-full object-cover rounded-xl"
+                            onerror="this.src='https://via.placeholder.com/400?text=Pohan'"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+                    </div>
+                    
+                    <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-2 border border-slate-50 animate-bounce">
+                        <span class="text-2xl">😎</span>
+                        <span class="text-sm font-black text-slate-700 tracking-tight">POHAN_925</span>
+                    </div>
+                    
+                    <div class="absolute -top-4 -left-4 bg-orange-500 text-white p-3 rounded-2xl shadow-xl flex items-center gap-2 border-2 border-white rotate-[-12deg]">
+                        <i data-lucide="camera" class="w-5 h-5"></i>
+                        <span class="text-xs font-bold">肚子痛大師</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 生命指標區 -->
+            <section class="pt-10">
+                <h2 class="text-2xl font-bold mb-8 flex items-center gap-2">
+                    <i data-lucide="search" class="text-orange-600"></i> 當前生命指標
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <div class="p-6 bg-white border border-slate-100 rounded-3xl shadow-sm hover:shadow-md transition-all group">
+                        <div class="mb-3 p-3 bg-slate-50 w-fit rounded-xl group-hover:scale-110 transition-transform"><i data-lucide="skull" class="text-red-500"></i></div>
+                        <h3 class="font-bold text-slate-800 mb-1">求生欲</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed">教授的眼神是我努力的方向，只要不被當，什麼都好談。</p>
+                    </div>
+                    <div class="p-6 bg-white border border-slate-100 rounded-3xl shadow-sm hover:shadow-md transition-all group">
+                        <div class="mb-3 p-3 bg-slate-50 w-fit rounded-xl group-hover:scale-110 transition-transform"><i data-lucide="music" class="text-pink-500"></i></div>
+                        <h3 class="font-bold text-slate-800 mb-1">追星力</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed">聽著偶像的歌寫報告，是保持神智清醒的唯一方法。</p>
+                    </div>
+                    <div class="p-6 bg-white border border-slate-100 rounded-3xl shadow-sm hover:shadow-md transition-all group">
+                        <div class="mb-3 p-3 bg-slate-50 w-fit rounded-xl group-hover:scale-110 transition-transform"><i data-lucide="book-open" class="text-blue-500"></i></div>
+                        <h3 class="font-bold text-slate-800 mb-1">修課中</h3>
+                        <p class="text-sm text-slate-500 leading-relaxed">努力學習如何用工管的效率，在最短時間內把泡麵泡好。</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 專案內容 -->
+        <div id="tab-projects" class="tab-content fade-in space-y-8">
+            <div>
+                <h2 class="text-3xl font-bold text-slate-900">日常碎碎念</h2>
+                <p class="text-slate-500 mt-2">那些關於學分與脂肪的奮鬥紀錄</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 專案 1 -->
+                <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-xl transition-all flex flex-col group">
+                    <div class="h-32 bg-orange-50 flex items-center justify-center text-orange-200 group-hover:bg-orange-100 transition-colors">
+                        <i data-lucide="utensils-crossed" class="w-12 h-12 text-orange-400"></i>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-800">壽司 vs 燒肉：決策分析</h3>
+                        <p class="text-slate-600 text-sm mt-2 flex-1">運用工管系的決策矩陣，分析今晚吃哪一家餐廳的期望值最高。</p>
+                        <div class="flex flex-wrap gap-2 pt-4">
+                            <span class="px-3 py-1 text-[10px] font-bold rounded-full uppercase tracking-wider bg-slate-100 text-slate-500">Decision Analysis</span>
+                            <span class="px-3 py-1 text-[10px] font-bold rounded-full uppercase tracking-wider bg-slate-100 text-slate-500">Foodie</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 專案 2 -->
+                <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-xl transition-all flex flex-col group">
+                    <div class="h-32 bg-orange-50 flex items-center justify-center text-orange-200 group-hover:bg-orange-100 transition-colors">
+                        <i data-lucide="zap" class="w-12 h-12 text-yellow-500"></i>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-800">學期生存計畫</h3>
+                        <p class="text-slate-600 text-sm mt-2 flex-1">精密的讀書排程與考前重點抓漏，目標是與教授和平相處，不離不棄。</p>
+                        <div class="flex flex-wrap gap-2 pt-4">
+                            <span class="px-3 py-1 text-[10px] font-bold rounded-full uppercase tracking-wider bg-slate-100 text-slate-500">Risk Management</span>
+                            <span class="px-3 py-1 text-[10px] font-bold rounded-full uppercase tracking-wider bg-slate-100 text-slate-500">Survival</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- 專案 3 -->
+                <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-xl transition-all flex flex-col group">
+                    <div class="h-32 bg-pink-50 flex items-center justify-center text-pink-200 group-hover:bg-pink-100 transition-colors">
+                        <i data-lucide="music" class="w-12 h-12 text-pink-400"></i>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-800">追星小記：靈魂補給</h3>
+                        <p class="text-slate-600 text-sm mt-2 flex-1">在繁重的工管課業中，靠著偶像的舞台和周邊活下去。這是我的精神支柱！</p>
+                        <div class="flex flex-wrap gap-2 pt-4">
+                            <span class="px-3 py-1 text-[10px] font-bold rounded-full uppercase tracking-wider bg-slate-100 text-slate-500">Fangirl</span>
+                            <span class="px-3 py-1 text-[10px] font-bold rounded-full uppercase tracking-wider bg-pink-50 text-pink-500">Healing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 繳作業內容 -->
+        <div id="tab-assignment" class="tab-content fade-in max-w-2xl mx-auto space-y-8">
+            <div class="text-center space-y-4">
+                <h2 class="text-4xl font-black text-slate-900">作業生存包</h2>
+                <p class="text-slate-600 font-medium">把靈魂（作業）傳上來，祈禱教授今天心情很好。</p>
+            </div>
+
+            <div class="bg-white p-10 rounded-[3rem] border-2 border-dashed border-orange-200 hover:border-orange-400 transition-all shadow-xl shadow-orange-50/50">
+                <div class="flex flex-col items-center justify-center space-y-6">
+                    <div id="upload-icon-container" class="w-24 h-24 rounded-3xl flex items-center justify-center transition-all duration-500 bg-orange-50 text-orange-500">
+                        <i data-lucide="upload" id="upload-icon" class="w-12 h-12"></i>
+                    </div>
+                    
+                    <div class="text-center">
+                        <label for="file-upload" class="cursor-pointer group">
+                            <span class="bg-slate-900 text-white px-10 py-4 rounded-2xl font-bold hover:bg-black transition-all inline-block shadow-lg">
+                                選取我的心血
+                            </span>
+                            <input id="file-upload" type="file" class="hidden" onchange="handleFileSelect(event)" />
+                        </label>
+                        <div class="mt-4 h-8">
+                            <p id="file-name" class="text-orange-700 font-bold hidden bg-orange-50 px-6 py-2 rounded-full inline-block animate-bounce"></p>
+                            <p id="file-placeholder" class="text-sm text-slate-400 font-medium italic">PDF, Excel... 只要能過，什麼都行</p>
+                        </div>
+                    </div>
+
+                    <button id="submit-btn" onclick="submitAssignment()" class="hidden w-full py-5 rounded-2xl font-black text-white transition-all flex items-center justify-center gap-2 shadow-xl bg-gradient-to-r from-orange-500 to-orange-600 hover:scale-[1.02]">
+                        發射作業！拜託讓我過！
+                    </button>
+
+                    <div id="loading-spinner" class="hidden w-full py-5 rounded-2xl font-black text-white bg-slate-400 flex items-center justify-center gap-2 shadow-xl">
+                        <i data-lucide="loader-2" class="animate-spin w-6 h-6"></i> 正努力傳送中...
+                    </div>
+                </div>
+            </div>
+
+            <div id="success-message" class="hidden flex items-center gap-4 p-6 bg-green-500 text-white rounded-[2rem] shadow-xl shadow-green-100">
+                <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                <div class="flex-1">
+                    <p class="font-bold text-lg">繳交成功！</p>
+                    <p class="text-sm text-green-50">你的作業已送達。現在，大聲告訴我：等一下要吃什麼？</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-20 py-12 bg-white border-t border-slate-100">
+        <div class="max-w-5xl mx-auto px-4 text-center space-y-4">
+            <p class="text-slate-400 text-sm font-bold tracking-tight">© 2024 陳柏翰 · 屏科大生存戰士</p>
+            <p class="text-[10px] text-slate-300 tracking-widest uppercase font-black italic">No Fs, Just Foods & Idols.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化 Lucide 圖示
+        lucide.createIcons();
+
+        // 頁籤切換邏輯
+        function switchTab(tabId) {
+            // 切換內容顯示
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            // 切換按鈕狀態
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.remove('border-orange-500', 'text-orange-600');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'border-orange-500', 'text-orange-600');
+                activeBtn.classList.remove('border-transparent', 'text-slate-500');
+            }
+
+            // 關閉手機版選單
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // 手機版選單切換
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // 檔案選擇處理
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('file-name').innerText = '目標鎖定：' + file.name;
+                document.getElementById('file-name').classList.remove('hidden');
+                document.getElementById('file-placeholder').classList.add('hidden');
+                document.getElementById('submit-btn').classList.remove('hidden');
+                
+                const iconContainer = document.getElementById('upload-icon-container');
+                iconContainer.classList.add('bg-orange-500', 'text-white', 'shadow-lg', 'rotate-12');
+                iconContainer.classList.remove('bg-orange-50', 'text-orange-500');
+                
+                // 更換圖示
+                const uploadIcon = document.getElementById('upload-icon');
+                uploadIcon.setAttribute('data-lucide', 'file-text');
+                lucide.createIcons();
+            }
+        }
+
+        // 提交作業模擬
+        function submitAssignment() {
+            document.getElementById('submit-btn').classList.add('hidden');
+            document.getElementById('loading-spinner').classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('loading-spinner').classList.add('hidden');
+                document.getElementById('success-message').classList.remove('hidden');
+                
+                // 3秒後恢復初始狀態
+                setTimeout(() => {
+                    document.getElementById('success-message').classList.add('hidden');
+                    document.getElementById('file-name').classList.add('hidden');
+                    document.getElementById('file-placeholder').classList.remove('hidden');
+                    
+                    const iconContainer = document.getElementById('upload-icon-container');
+                    iconContainer.classList.remove('bg-orange-500', 'text-white', 'shadow-lg', 'rotate-12');
+                    iconContainer.classList.add('bg-orange-50', 'text-orange-500');
+                    
+                    const uploadIcon = document.getElementById('upload-icon');
+                    uploadIcon.setAttribute('data-lucide', 'upload');
+                    lucide.createIcons();
+                }, 3000);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
