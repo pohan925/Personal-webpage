@@ -1,537 +1,492 @@
-import React, { useState } from 'react';
-import { 
-  User, 
-  BookOpen, 
-  Upload, 
-  CheckCircle2, 
-  Github, 
-  Mail, 
-  ExternalLink, 
-  FileText,
-  Loader2,
-  Menu,
-  X,
-  GraduationCap,
-  Settings,
-  UtensilsCrossed,
-  Skull,
-  Search,
-  Sparkles,
-  Zap,
-  Music,
-  Heart,
-  Camera,
-  ArrowLeft,
-  CheckSquare,
-  Flame,
-  ShieldCheck,
-  Megaphone,
-  AlertTriangle,
-  Star,
-  MapPin,
-  Calendar,
-  BarChart3,
-  PieChart,
-  TrendingUp,
-  Clock,
-  DollarSign,
-  ThermometerSnowflake,
-  Wind
-} from 'lucide-react';
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陳柏翰的個人網頁 | NPUST Survival Mode</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f9fbff;
+        }
 
-const App = () => {
-  const [activeTab, setActiveTab] = useState('home');
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
-  const [uploadStatus, setUploadStatus] = useState(null);
-  const [selectedFile, setSelectedFile] = useState(null);
-  
-  const [detailPage, setDetailPage] = useState(null);
-  const [showEmergencyModal, setShowEmergencyModal] = useState(false);
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
 
-  // 更新後的大頭照連結
-  const profileImageUrl = "https://cdn.phototourl.com/free/2026-03-25-c2dc9a32-b522-4f4a-a063-3794d0556807.jpg";
+        .tab-content {
+            display: none;
+        }
 
-  const handleFileUpload = (e) => {
-    const file = e.target.files[0];
-    if (file) setSelectedFile(file);
-  };
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
 
-  const submitAssignment = () => {
-    if (!selectedFile) return;
-    setIsUploading(true);
-    setTimeout(() => {
-      setIsUploading(false);
-      setUploadStatus('success');
-      setSelectedFile(null);
-      setTimeout(() => setUploadStatus(null), 3000);
-    }, 2000);
-  };
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-  const goToInstagram = () => {
-    window.open('https://www.instagram.com/pohan925', '_blank');
-  };
+        .nav-link.active {
+            border-bottom-color: #f97316;
+            color: #ea580c;
+        }
+    </style>
+</head>
+<body class="text-slate-900">
 
-  // --- 頁面 1: 學期生存計畫 ---
-  const SurvivalPlanDetail = () => (
-    <div className="space-y-12 animate-in slide-in-from-right duration-500 pb-10">
-      <button onClick={() => setDetailPage(null)} className="flex items-center gap-2 text-slate-500 hover:text-orange-600 transition-colors font-bold group">
-        <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" /> 回到主頁
-      </button>
-
-      <div className="space-y-4 text-center md:text-left">
-        <h1 className="text-4xl font-black text-slate-900">學期生存計畫 <span className="text-orange-500">v2.0</span></h1>
-        <p className="text-slate-500 font-medium italic">「只要不被當，我什麼都願意做。」</p>
-      </div>
-
-      <div className="bg-white rounded-[2.5rem] p-8 shadow-xl shadow-orange-100 border border-orange-50 space-y-8">
-        <div className="grid grid-cols-2 gap-4">
-          <div className="bg-slate-50 p-4 rounded-2xl text-center">
-            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-1">目前肝指數</p>
-            <p className="text-2xl font-black text-red-500">危險等級</p>
-          </div>
-          <div className="bg-slate-50 p-4 rounded-2xl text-center">
-            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-1">距離被當</p>
-            <p className="text-2xl font-black text-green-600">尚有距離</p>
-          </div>
-        </div>
-
-        <div className="space-y-6">
-          <div>
-            <div className="flex justify-between mb-2 items-end">
-              <span className="font-bold text-slate-700">學期完成度</span>
-              <span className="text-orange-600 font-black text-xl">65%</span>
-            </div>
-            <div className="w-full bg-slate-100 h-4 rounded-full overflow-hidden">
-              <div className="bg-orange-500 h-full rounded-full transition-all duration-1000" style={{ width: '65%' }}></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-slate-900 rounded-[2.5rem] p-8 text-white relative overflow-hidden group shadow-2xl">
-        <div className="relative z-10 space-y-4">
-          <h3 className="text-xl font-bold flex items-center gap-2">
-            <ShieldCheck className="text-orange-500" /> 生存秘密武器
-          </h3>
-          <p className="text-slate-400 text-sm">在教授要當人的時候，主動出擊去辦公室「深談」，展現求生欲。</p>
-          <button onClick={() => setShowEmergencyModal(true)} className="bg-orange-500 hover:bg-orange-600 px-6 py-3 rounded-xl font-bold transition-all active:scale-95 flex items-center gap-2">
-            <Megaphone size={18} /> 啟動「救救學分」模式
-          </button>
-        </div>
-        <Flame size={160} className="absolute -right-8 -bottom-8 text-white/5 group-hover:rotate-12 transition-transform" />
-      </div>
-    </div>
-  );
-
-  // --- 頁面 2: 壽司 vs 燒肉 深度分析 ---
-  const FoodDecisionDetail = () => (
-    <div className="space-y-12 animate-in slide-in-from-right duration-500 pb-10">
-      <button onClick={() => setDetailPage(null)} className="flex items-center gap-2 text-slate-500 hover:text-orange-600 transition-colors font-bold group">
-        <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" /> 回到主頁
-      </button>
-
-      <div className="space-y-4">
-        <h1 className="text-4xl font-black text-slate-900 flex items-center gap-3">
-          <UtensilsCrossed className="text-orange-500" /> 晚餐決策矩陣 3.0
-        </h1>
-        <p className="text-slate-500 font-medium">工管系專業鑑定：這不僅是胃的戰爭，更是<span className="text-slate-900 font-bold underline">資源分配與作業研究</span>的極致體現。</p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-blue-50 p-6 rounded-[2rem] border border-blue-100">
-          <h3 className="text-blue-700 font-black mb-4 flex items-center gap-2"><ThermometerSnowflake size={20}/> 壽司 (Sushi) 策略分析</h3>
-          <ul className="space-y-3 text-sm text-blue-900/80 font-medium">
-            <li className="flex items-start gap-2"><CheckCircle2 size={16} className="text-blue-500 mt-0.5 shrink-0"/> 優勢：進食效率高，適合期末考前節省時間。</li>
-            <li className="flex items-start gap-2"><CheckCircle2 size={16} className="text-blue-500 mt-0.5 shrink-0"/> 環境：冷氣通常很強，冷靜思考被當的機率。</li>
-            <li className="flex items-start gap-2"><AlertTriangle size={16} className="text-amber-500 mt-0.5 shrink-0"/> 風險：盤數增加呈線性成長，荷包失血速度難以控制。</li>
-          </ul>
-        </div>
-        <div className="bg-red-50 p-6 rounded-[2rem] border border-red-100">
-          <h3 className="text-red-700 font-black mb-4 flex items-center gap-2"><Flame size={20}/> 燒肉 (BBQ) 策略分析</h3>
-          <ul className="space-y-3 text-sm text-red-900/80 font-medium">
-            <li className="flex items-start gap-2"><CheckCircle2 size={16} className="text-red-500 mt-0.5 shrink-0"/> 優勢：蛋白質補充，支撐熬夜趕報告的體力。</li>
-            <li className="flex items-start gap-2"><CheckCircle2 size={16} className="text-red-500 mt-0.5 shrink-0"/> 社交：多人分擔成本，符合經濟規模效應。</li>
-            <li className="flex items-start gap-2"><AlertTriangle size={16} className="text-amber-500 mt-0.5 shrink-0"/> 外部性：全身油煙味，回宿舍會被室友嫌棄。</li>
-          </ul>
-        </div>
-      </div>
-
-      <div className="bg-white p-8 rounded-[2.5rem] shadow-xl border border-slate-100">
-        <h3 className="text-xl font-bold mb-8 flex items-center gap-2">
-          <BarChart3 className="text-orange-500" /> 關鍵績效指標 (KPI) 對比
-        </h3>
-        <div className="space-y-8">
-          {[
-            { label: '飽足感 (Satiety)', sushi: 70, bbq: 100, icon: <TrendingUp className="text-green-500"/> },
-            { label: '錢包存活率 (Wallet Survival)', sushi: 50, bbq: 30, icon: <DollarSign className="text-amber-500"/> },
-            { label: '進食速度 (Throughput)', sushi: 90, bbq: 40, icon: <Clock className="text-blue-500"/> },
-            { label: '心情愉悅度 (Happiness)', sushi: 80, bbq: 110, icon: <Sparkles className="text-pink-500"/> }
-          ].map((kpi, idx) => (
-            <div key={idx} className="space-y-2">
-              <div className="flex justify-between items-center text-sm font-bold text-slate-600">
-                <span className="flex items-center gap-2">{kpi.icon} {kpi.label}</span>
-                <span className="text-xs text-slate-400">Sushi vs BBQ</span>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="relative h-4 bg-slate-100 rounded-full overflow-hidden">
-                  <div className="absolute top-0 left-0 h-full bg-blue-400 transition-all duration-1000" style={{ width: `${kpi.sushi}%` }}></div>
-                  <span className="absolute right-2 top-0 text-[10px] leading-4 font-black text-slate-600">SUSHI {kpi.sushi}</span>
-                </div>
-                <div className="relative h-4 bg-slate-100 rounded-full overflow-hidden">
-                  <div className="absolute top-0 left-0 h-full bg-red-400 transition-all duration-1000" style={{ width: `${kpi.bbq}%` }}></div>
-                  <span className="absolute right-2 top-0 text-[10px] leading-4 font-black text-slate-600">BBQ {kpi.bbq}</span>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="bg-slate-900 rounded-[2.5rem] p-10 text-white relative overflow-hidden">
-        <div className="relative z-10 space-y-6">
-          <div className="inline-block px-4 py-1 bg-orange-500 rounded-full text-xs font-black uppercase tracking-widest">Final Decision</div>
-          <h3 className="text-3xl font-black">結論：這是一個多目標決策問題</h3>
-          <p className="text-slate-400 leading-relaxed max-w-2xl">
-            根據拉格朗日乘數法（Lagrange Multipliers）推導，在預算約束與飢餓程度的雙重限制下：
-            <br/><br/>
-            若 <span className="text-white font-bold">距離領錢 &gt; 3天</span> 👉 選擇迴轉壽司（精確控制預算至盤數）。
-            <br/>
-            若 <span className="text-white font-bold">剛被教授噴完報告</span> 👉 選擇燒肉（用油脂補給受傷的心靈）。
-          </p>
-          <div className="pt-4 flex gap-4">
-             <div className="text-center bg-white/5 p-4 rounded-2xl flex-1 border border-white/10">
-                <p className="text-2xl font-black text-orange-400">8.7/10</p>
-                <p className="text-[10px] text-slate-500 font-bold uppercase">壽司推薦指數</p>
-             </div>
-             <div className="text-center bg-white/5 p-4 rounded-2xl flex-1 border border-white/10">
-                <p className="text-2xl font-black text-red-400">9.9/10</p>
-                <p className="text-[10px] text-slate-500 font-bold uppercase">燒肉推薦指數</p>
-             </div>
-          </div>
-        </div>
-        <Wind size={200} className="absolute -right-20 -bottom-20 text-white/5 rotate-12" />
-      </div>
-    </div>
-  );
-
-  // --- 頁面 3: TWICE 追星紀錄 ---
-  const TwiceDetail = () => (
-    <div className="space-y-12 animate-in slide-in-from-right duration-500 pb-10">
-      <button onClick={() => setDetailPage(null)} className="flex items-center gap-2 text-slate-500 hover:text-pink-600 transition-colors font-bold group">
-        <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" /> 回到主頁
-      </button>
-
-      <div className="relative">
-        <div className="absolute -top-10 -left-10 w-40 h-40 bg-pink-200/30 rounded-full blur-3xl"></div>
-        <div className="relative space-y-4 text-center md:text-left">
-          <h1 className="text-4xl font-black text-slate-900 flex items-center justify-center md:justify-start gap-3">
-            <Heart className="text-pink-500 fill-pink-500" /> 靈魂共振：ONCE 記事
-          </h1>
-          <p className="text-slate-500 font-medium leading-relaxed italic">
-            「於現實的洪流中，TWICE 是唯一的救贖。這不僅是音樂的律動，更是青春靈魂在燈海中的一次溫柔回歸。」
-          </p>
-        </div>
-      </div>
-
-      <div className="space-y-6">
-        <h2 className="text-2xl font-bold flex items-center gap-2">
-          <Calendar className="text-pink-500" /> 參戰時光軸 (Timeline)
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white p-6 rounded-[2rem] shadow-lg border-l-8 border-pink-400 relative overflow-hidden group">
-            <div className="relative z-10">
-              <div className="flex justify-between items-start mb-4">
-                <span className="bg-pink-100 text-pink-600 text-xs font-black px-3 py-1 rounded-full uppercase">K-Stadium</span>
-                <Star className="text-yellow-400 fill-yellow-400" size={20} />
-              </div>
-              <h3 className="text-xl font-black text-slate-800 tracking-tight">2025.11.23</h3>
-              <p className="text-slate-500 text-sm mt-1 font-bold flex items-center gap-1">
-                <MapPin size={14} className="text-pink-400" /> 高雄國家體育場 (世運)
-              </p>
-              <div className="mt-6 pt-6 border-t border-slate-50 italic text-slate-600 text-sm leading-loose">
-                「在南臺灣的仲夏夜，綻放的不只是煙火，還有九位成員眼底如星河般的璀璨。」
-              </div>
-            </div>
-            <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:rotate-12 transition-transform">
-              <Music size={100} />
-            </div>
-          </div>
-
-          <div className="bg-white p-6 rounded-[2rem] shadow-lg border-l-8 border-orange-300 relative overflow-hidden group">
-            <div className="relative z-10">
-              <div className="flex justify-between items-start mb-4">
-                <span className="bg-orange-100 text-orange-600 text-xs font-black px-3 py-1 rounded-full uppercase">Taipei Arena</span>
-                <Star className="text-yellow-400 fill-yellow-400" size={20} />
-              </div>
-              <h3 className="text-xl font-black text-slate-800 tracking-tight">2026.03.21</h3>
-              <p className="text-slate-500 text-sm mt-1 font-bold flex items-center gap-1">
-                <MapPin size={14} className="text-orange-400" /> 台北小巨蛋
-              </p>
-              <div className="mt-6 pt-6 border-t border-slate-50 italic text-slate-600 text-sm leading-loose">
-                「於城市的中心吶喊，將所有的煩憂交付給粉色的燈海，那一刻，我們皆在夢境裡永恆。」
-              </div>
-            </div>
-            <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:-rotate-12 transition-transform">
-              <Sparkles size={100} />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-gradient-to-r from-pink-500 to-orange-400 p-8 rounded-[2.5rem] text-white shadow-2xl">
-        <h3 className="text-xl font-bold mb-4 flex items-center gap-2">本命宣言 (Bias)</h3>
-        <div className="flex flex-wrap gap-4">
-          <div className="bg-white/20 backdrop-blur-md px-6 py-3 rounded-2xl font-bold border border-white/30 hover:bg-white/40 transition-colors cursor-default">
-            九位一體：全團本命
-          </div>
-          <div className="bg-white/20 backdrop-blur-md px-6 py-3 rounded-2xl font-bold border border-white/30 hover:bg-white/40 transition-colors cursor-default">
-            One in a Million!
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-
-  return (
-    <div className="min-h-screen bg-[#f9fbff] font-sans text-slate-900">
-      {/* 導航列 */}
-      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-16 items-center">
-            <div className="flex-shrink-0 flex items-center gap-2 cursor-pointer" onClick={() => {setActiveTab('home'); setDetailPage(null);}}>
-              <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-sm hover:rotate-6 transition-transform">翰</div>
-              <div>
-                <span className="text-lg font-bold block leading-none">陳柏翰</span>
-                <span className="text-[10px] text-slate-500 uppercase tracking-wider font-bold text-orange-600">NPUST · Survival Mode</span>
-              </div>
-            </div>
-            
-            <div className="hidden md:flex space-x-8">
-              {['home', 'projects', 'assignment'].map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => { setActiveTab(tab); setDetailPage(null); }}
-                  className={`px-1 pt-1 border-b-2 text-sm font-medium transition-colors ${
-                    activeTab === tab 
-                    ? 'border-orange-500 text-orange-600' 
-                    : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
-                  }`}
-                >
-                  {tab === 'home' ? '這裡看我' : tab === 'projects' ? '日常碎碎念' : '繳作業傳送門'}
-                </button>
-              ))}
-            </div>
-
-            <div className="md:hidden">
-              <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-slate-500">
-                {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {isMenuOpen && (
-          <div className="md:hidden bg-white border-b border-slate-200 py-2">
-            {['home', 'projects', 'assignment'].map((tab) => (
-              <button
-                key={tab}
-                onClick={() => { setActiveTab(tab); setIsMenuOpen(false); setDetailPage(null); }}
-                className="block w-full text-left px-6 py-3 text-base font-medium text-slate-600 hover:bg-slate-50"
-              >
-                {tab === 'home' ? '這裡看我' : tab === 'projects' ? '日常碎碎念' : '繳作業'}
-              </button>
-            ))}
-          </div>
-        )}
-      </nav>
-
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {activeTab === 'home' && !detailPage && (
-          <div className="space-y-12 animate-in fade-in duration-500">
-            <section className="flex flex-col-reverse md:flex-row items-center gap-8 md:gap-16">
-              <div className="flex-1 space-y-8 text-center md:text-left">
-                <div className="space-y-2">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-bold border border-yellow-200 animate-pulse">
-                    <Zap size={14} /> 屏科大生存戰鬥中
-                  </div>
-                  <h1 className="text-5xl md:text-6xl font-black text-slate-900 leading-tight">
-                    嘿！我是 <span className="text-orange-500 relative inline-block">
-                      陳柏翰
-                      <svg className="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 100 8" preserveAspectRatio="none">
-                        <path d="M0 5C20 2 40 2 60 5C80 8 100 5 100 5" stroke="#f97316" strokeWidth="4" fill="none" strokeLinecap="round" />
-                      </svg>
-                    </span>
-                  </h1>
+    <!-- 導航列 -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="showTab('home')">
+                    <div class="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-sm hover:rotate-6 transition-transform">翰</div>
+                    <div>
+                        <span class="text-lg font-bold block leading-none">陳柏翰</span>
+                        <span class="text-[10px] text-slate-500 uppercase tracking-wider font-bold text-orange-600">NPUST · Survival Mode</span>
+                    </div>
                 </div>
                 
-                <div className="space-y-6">
-                  <p className="text-xl md:text-2xl font-semibold text-slate-700 leading-relaxed">
-                    目前在 <span className="text-slate-900 border-b-2 border-slate-900">屏科大工管系</span> 混跡中。
-                  </p>
-                  
-                  <div className="relative p-6 bg-white rounded-2xl shadow-xl shadow-orange-100/50 border border-orange-50 rotate-1">
-                    <p className="text-lg md:text-xl text-slate-600 italic leading-relaxed">
-                      「這學期的終極目標：<span className="text-red-500 font-bold">每一科都不要被當</span>。除此之外，我每天睜開眼都在靈魂拷問：<span className="text-orange-600 font-bold underline decoration-wavy">等一下到底要吃什麼？</span>」
-                    </p>
-                    <div className="absolute -top-3 -right-3 bg-orange-500 text-white p-2 rounded-full shadow-lg">
-                      <Sparkles size={20} />
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="showTab('home')" id="nav-home" class="nav-link px-1 pt-1 border-b-2 border-transparent text-sm font-medium transition-colors active">這裡看我</button>
+                    <button onclick="showTab('projects')" id="nav-projects" class="nav-link px-1 pt-1 border-b-2 border-transparent text-sm font-medium transition-colors">日常碎碎念</button>
+                    <button onclick="showTab('assignment')" id="nav-assignment" class="nav-link px-1 pt-1 border-b-2 border-transparent text-sm font-medium transition-colors">繳作業傳送門</button>
+                </div>
+
+                <div class="md:hidden">
+                    <button onclick="toggleMenu()" class="text-slate-500">
+                        <i data-lucide="menu" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 py-2">
+            <button onclick="showTab('home')" class="block w-full text-left px-6 py-3 text-base font-medium text-slate-600 hover:bg-slate-50">這裡看我</button>
+            <button onclick="showTab('projects')" class="block w-full text-left px-6 py-3 text-base font-medium text-slate-600 hover:bg-slate-50">日常碎碎念</button>
+            <button onclick="showTab('assignment')" class="block w-full text-left px-6 py-3 text-base font-medium text-slate-600 hover:bg-slate-50">繳作業</button>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- 首頁內容 -->
+        <div id="tab-home" class="tab-content active">
+            <div class="space-y-12">
+                <section class="flex flex-col-reverse md:flex-row items-center gap-8 md:gap-16">
+                    <div class="flex-1 space-y-8 text-center md:text-left">
+                        <div class="space-y-2">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-bold border border-yellow-200 animate-pulse">
+                                <i data-lucide="zap" class="w-3.5 h-3.5"></i> 屏科大生存戰鬥中
+                            </div>
+                            <h1 class="text-5xl md:text-6xl font-black text-slate-900 leading-tight">
+                                嘿！我是 <span class="text-orange-500 relative inline-block">
+                                    陳柏翰
+                                    <svg class="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 100 8" preserveAspectRatio="none">
+                                        <path d="M0 5C20 2 40 2 60 5C80 8 100 5 100 5" stroke="#f97316" stroke-width="4" fill="none" stroke-linecap="round" />
+                                    </svg>
+                                </span>
+                            </h1>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <p class="text-xl md:text-2xl font-semibold text-slate-700 leading-relaxed">
+                                目前在 <span class="text-slate-900 border-b-2 border-slate-900">屏科大工管系</span> 混跡中。
+                            </p>
+                            
+                            <div class="relative p-6 bg-white rounded-2xl shadow-xl shadow-orange-100/50 border border-orange-50 rotate-1">
+                                <p class="text-lg md:text-xl text-slate-600 italic leading-relaxed">
+                                    「這學期的終極目標：<span class="text-red-500 font-bold">每一科都不要被當</span>。除此之外，我每天睜開眼都在靈魂拷問：<span class="text-orange-600 font-bold underline decoration-wavy">等一下到底要吃什麼？</span>」
+                                </p>
+                                <div class="absolute -top-3 -right-3 bg-orange-500 text-white p-2 rounded-full shadow-lg">
+                                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                            <a href="https://www.instagram.com/pohan925" target="_blank" class="flex items-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-black transition-all shadow-xl hover:-translate-y-1 active:scale-95">
+                                <i data-lucide="utensils-crossed" class="w-4.5 h-4.5"></i> 一起去吃飯
+                            </a>
+                            <button onclick="showSubPage('survival')" class="flex items-center gap-2 bg-white border-2 border-slate-100 px-8 py-4 rounded-2xl font-bold hover:bg-slate-50 transition-all text-slate-700 shadow-sm">
+                                <i data-lucide="skull" class="w-4.5 h-4.5"></i> 查看生存指南
+                            </button>
+                        </div>
                     </div>
-                  </div>
-                </div>
 
-                <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-                  <button onClick={goToInstagram} className="flex items-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-black transition-all shadow-xl hover:-translate-y-1 active:scale-95">
-                    <UtensilsCrossed size={18} /> 一起去吃飯
-                  </button>
-                  <button onClick={() => setDetailPage('survival')} className="flex items-center gap-2 bg-white border-2 border-slate-100 px-8 py-4 rounded-2xl font-bold hover:bg-slate-50 transition-all text-slate-700 shadow-sm">
-                    <Skull size={18} /> 查看生存指南
-                  </button>
-                </div>
-              </div>
-
-              <div className="relative group">
-                <div className="w-64 h-64 md:w-80 md:h-80 bg-white rounded-3xl overflow-hidden flex items-center justify-center relative shadow-2xl group-hover:scale-105 transition-transform duration-500 p-2 border border-slate-200">
-                  <img src={profileImageUrl} alt="陳柏翰的個性照" className="w-full h-full object-cover rounded-xl" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
-                </div>
-                <div className="absolute -bottom-4 -right-4 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-2 border border-slate-50 animate-bounce">
-                  <span className="text-2xl">😎</span>
-                  <span className="text-sm font-black text-slate-700 tracking-tight">POHAN_925</span>
-                </div>
-                <div className="absolute -top-4 -left-4 bg-orange-500 text-white p-3 rounded-2xl shadow-xl flex items-center gap-2 border-2 border-white rotate-[-12deg]">
-                  <Camera size={20} />
-                  <span className="text-xs font-bold">肚子痛大師</span>
-                </div>
-              </div>
-            </section>
-          </div>
-        )}
-
-        {activeTab === 'projects' && !detailPage && (
-          <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
-            <div>
-              <h2 className="text-3xl font-bold text-slate-900">日常碎碎念</h2>
-              <p className="text-slate-500 mt-2">那些關於學分與脂肪的奮鬥紀錄</p>
+                    <div class="relative group">
+                        <div class="w-64 h-64 md:w-80 md:h-80 bg-white rounded-3xl overflow-hidden flex items-center justify-center relative shadow-2xl group-hover:scale-105 transition-transform duration-500 p-2 border border-slate-200">
+                            <img src="https://cdn.phototourl.com/free/2026-03-25-c2dc9a32-b522-4f4a-a063-3794d0556807.jpg" alt="陳柏翰的個性照" class="w-full h-full object-cover rounded-xl" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-2 border border-slate-50 animate-bounce">
+                            <span class="text-2xl">😎</span>
+                            <span class="text-sm font-black text-slate-700 tracking-tight">POHAN_925</span>
+                        </div>
+                        <div class="absolute -top-4 -left-4 bg-orange-500 text-white p-3 rounded-2xl shadow-xl flex items-center gap-2 border-2 border-white rotate-[-12deg]">
+                            <i data-lucide="camera" class="w-5 h-5"></i>
+                            <span class="text-xs font-bold">肚子痛大師</span>
+                        </div>
+                    </div>
+                </section>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* 卡片 1: 晚餐決策 */}
-              <div onClick={() => setDetailPage('food')} className="bg-white rounded-3xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:border-orange-200 transition-all duration-300 flex flex-col group cursor-pointer relative">
-                <div className="h-40 relative flex items-center justify-center overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-orange-400/20 to-yellow-400/10 backdrop-blur-sm group-hover:scale-110 transition-transform duration-500"></div>
-                  <div className="relative p-6 bg-white/40 rounded-3xl shadow-sm border border-white/50 text-orange-500 group-hover:rotate-6 transition-transform">
-                    <UtensilsCrossed size={48} />
-                  </div>
-                </div>
-                <div className="p-6 flex-1 flex flex-col">
-                  <h3 className="text-xl font-bold text-slate-800">壽司 vs 燒肉：深度決策</h3>
-                  <p className="text-slate-600 text-sm mt-3 flex-1 leading-relaxed">運用工管系專業知識，分析這場關於胃、口袋與心情的博弈。</p>
-                  <div className="flex flex-wrap gap-2 pt-5">
-                    <span className="px-3 py-1 text-[10px] bg-orange-50 text-orange-600 font-black rounded-full uppercase tracking-widest border border-orange-100">Analysis</span>
-                  </div>
-                </div>
-              </div>
-              
-              {/* 卡片 2: 生存計畫 */}
-              <div onClick={() => setDetailPage('survival')} className="bg-white rounded-3xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:border-slate-900 transition-all duration-300 flex flex-col group cursor-pointer relative">
-                <div className="h-40 relative flex items-center justify-center overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-slate-900 to-slate-700 group-hover:scale-110 transition-transform duration-500"></div>
-                  <div className="relative p-6 bg-white/10 backdrop-blur-md rounded-3xl shadow-sm border border-white/20 text-white group-hover:-rotate-6 transition-transform">
-                    <Zap size={48} />
-                  </div>
-                </div>
-                <div className="p-6 flex-1 flex flex-col">
-                  <h3 className="text-xl font-bold text-slate-800">學期生存計畫</h3>
-                  <p className="text-slate-600 text-sm mt-3 flex-1 leading-relaxed">不被當就是贏。內含與教授「深度溝通」的終極指南。</p>
-                  <div className="flex flex-wrap gap-2 pt-5">
-                    <span className="px-3 py-1 text-[10px] bg-slate-900 text-white font-black rounded-full uppercase tracking-widest">Survival</span>
-                  </div>
-                </div>
-              </div>
+        </div>
 
-              {/* 卡片 3: TWICE */}
-              <div onClick={() => setDetailPage('twice')} className="bg-white rounded-3xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:border-pink-200 transition-all duration-300 flex flex-col group cursor-pointer relative">
-                <div className="h-40 relative flex items-center justify-center overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-pink-400/20 to-orange-400/10 backdrop-blur-sm group-hover:scale-110 transition-transform duration-500"></div>
-                  <div className="relative p-6 bg-white/40 rounded-3xl shadow-sm border border-white/50 text-pink-500 group-hover:scale-110 transition-transform">
-                    <Music size={48} />
-                  </div>
+        <!-- 日常碎碎念列表 -->
+        <div id="tab-projects" class="tab-content">
+            <div class="space-y-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900">日常碎碎念</h2>
+                    <p class="text-slate-500 mt-2">那些關於學分與脂肪的奮鬥紀錄</p>
                 </div>
-                <div className="p-6 flex-1 flex flex-col">
-                  <h3 className="text-xl font-bold text-slate-800">追星小記：靈魂補給</h3>
-                  <p className="text-slate-600 text-sm mt-3 flex-1 italic leading-relaxed">「在粉色燈海中，尋找對抗現實的勇氣。」</p>
-                  <div className="flex flex-wrap gap-2 pt-5">
-                    <span className="px-3 py-1 text-[10px] bg-pink-50 text-pink-500 font-black rounded-full uppercase tracking-widest border border-pink-100">ONCE</span>
-                  </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- 卡片 1 -->
+                    <div onclick="showSubPage('food')" class="bg-white rounded-3xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:border-orange-200 transition-all duration-300 flex flex-col group cursor-pointer">
+                        <div class="h-40 relative flex items-center justify-center overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-orange-400/20 to-yellow-400/10 backdrop-blur-sm group-hover:scale-110 transition-transform duration-500"></div>
+                            <div class="relative p-6 bg-white/40 rounded-3xl shadow-sm border border-white/50 text-orange-500 group-hover:rotate-6 transition-transform">
+                                <i data-lucide="utensils-crossed" class="w-12 h-12"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="text-xl font-bold text-slate-800">壽司 vs 燒肉：深度決策</h3>
+                            <p class="text-slate-600 text-sm mt-3 flex-1 leading-relaxed">運用工管系專業知識，分析這場關於胃、口袋與心情的博弈。</p>
+                            <div class="pt-5">
+                                <span class="px-3 py-1 text-[10px] bg-orange-50 text-orange-600 font-black rounded-full uppercase tracking-widest border border-orange-100">Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 卡片 2 -->
+                    <div onclick="showSubPage('survival')" class="bg-white rounded-3xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:border-slate-900 transition-all duration-300 flex flex-col group cursor-pointer">
+                        <div class="h-40 relative flex items-center justify-center overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-slate-900 to-slate-700 group-hover:scale-110 transition-transform duration-500"></div>
+                            <div class="relative p-6 bg-white/10 backdrop-blur-md rounded-3xl shadow-sm border border-white/20 text-white group-hover:-rotate-6 transition-transform">
+                                <i data-lucide="zap" class="w-12 h-12"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="text-xl font-bold text-slate-800">學期生存計畫</h3>
+                            <p class="text-slate-600 text-sm mt-3 flex-1 leading-relaxed">不被當就是贏。內含與教授「深度溝通」的終極指南。</p>
+                            <div class="pt-5">
+                                <span class="px-3 py-1 text-[10px] bg-slate-900 text-white font-black rounded-full uppercase tracking-widest">Survival</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 卡片 3 -->
+                    <div onclick="showSubPage('twice')" class="bg-white rounded-3xl border border-slate-100 overflow-hidden hover:shadow-2xl hover:border-pink-200 transition-all duration-300 flex flex-col group cursor-pointer">
+                        <div class="h-40 relative flex items-center justify-center overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-pink-400/20 to-orange-400/10 backdrop-blur-sm group-hover:scale-110 transition-transform duration-500"></div>
+                            <div class="relative p-6 bg-white/40 rounded-3xl shadow-sm border border-white/50 text-pink-500 group-hover:scale-110 transition-transform">
+                                <i data-lucide="music" class="w-12 h-12"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="text-xl font-bold text-slate-800">追星小記：靈魂補給</h3>
+                            <p class="text-slate-600 text-sm mt-3 flex-1 italic leading-relaxed">「在粉色燈海中，尋找對抗現實的勇氣。」</p>
+                            <div class="pt-5">
+                                <span class="px-3 py-1 text-[10px] bg-pink-50 text-pink-500 font-black rounded-full uppercase tracking-widest border border-pink-100">ONCE</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-              </div>
             </div>
-          </div>
-        )}
+        </div>
 
-        {detailPage === 'survival' && <SurvivalPlanDetail />}
-        {detailPage === 'food' && <FoodDecisionDetail />}
-        {detailPage === 'twice' && <TwiceDetail />}
-
-        {activeTab === 'assignment' && (
-          <div className="max-w-2xl mx-auto space-y-8 animate-in zoom-in-95 duration-500">
-            <div className="text-center space-y-4">
-              <h2 className="text-4xl font-black text-slate-900">作業生存包</h2>
-              <p className="text-slate-600 font-medium">把靈魂（作業）傳上來，祈禱教授今天心情很好。</p>
-            </div>
-            <div className="bg-white p-10 rounded-[3rem] border-2 border-dashed border-orange-200 hover:border-orange-400 transition-all shadow-xl">
-              <div className="flex flex-col items-center justify-center space-y-6">
-                <div className={`w-24 h-24 rounded-3xl flex items-center justify-center transition-all duration-500 ${selectedFile ? 'bg-orange-500 text-white shadow-lg rotate-12' : 'bg-orange-50 text-orange-500'}`}>
-                  {selectedFile ? <FileText size={48} /> : <Upload size={48} />}
+        <!-- 子頁面：學期生存計畫 -->
+        <div id="sub-survival" class="tab-content">
+            <div class="space-y-12 pb-10">
+                <button onclick="backToMain()" class="flex items-center gap-2 text-slate-500 hover:text-orange-600 transition-colors font-bold group">
+                    <i data-lucide="arrow-left" class="w-5 h-5 group-hover:-translate-x-1 transition-transform"></i> 回到主頁
+                </button>
+                <div class="space-y-4 text-center md:text-left">
+                    <h1 class="text-4xl font-black text-slate-900">學期生存計畫 <span class="text-orange-500">v2.0</span></h1>
+                    <p class="text-slate-500 font-medium italic">「只要不被當，我什麼都願意做。」</p>
                 </div>
-                <div className="text-center">
-                  <label htmlFor="file-upload" className="cursor-pointer group">
-                    <span className="bg-slate-900 text-white px-10 py-4 rounded-2xl font-bold hover:bg-black transition-all inline-block shadow-lg">救命！快選檔案上傳！</span>
-                    <input id="file-upload" type="file" className="hidden" onChange={handleFileUpload} />
-                  </label>
-                  <div className="mt-4">
-                    {selectedFile ? (
-                      <div className="text-orange-700 font-bold bg-orange-50 px-6 py-2 rounded-full inline-block animate-bounce">目標鎖定：{selectedFile.name}</div>
-                    ) : (
-                      <p className="text-sm text-slate-400 font-medium italic">再拖下去，教授就要把你的分數歸零了...</p>
-                    )}
-                  </div>
+                <div class="bg-white rounded-[2.5rem] p-8 shadow-xl shadow-orange-100 border border-orange-50 space-y-8">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-2xl text-center">
+                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-1">目前肝指數</p>
+                            <p class="text-2xl font-black text-red-500">危險等級</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl text-center">
+                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-1">距離被當</p>
+                            <p class="text-2xl font-black text-green-600">尚有距離</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2 items-end">
+                            <span class="font-bold text-slate-700">學期完成度</span>
+                            <span class="text-orange-600 font-black text-xl">65%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-4 rounded-full overflow-hidden">
+                            <div class="bg-orange-500 h-full rounded-full transition-all duration-1000" style="width: 65%"></div>
+                        </div>
+                    </div>
                 </div>
-                {selectedFile && (
-                  <button onClick={submitAssignment} disabled={isUploading} className={`w-full py-5 rounded-2xl font-black text-white transition-all flex items-center justify-center gap-2 shadow-xl ${isUploading ? 'bg-slate-400 cursor-not-allowed' : 'bg-gradient-to-r from-orange-500 to-orange-600 hover:scale-[1.02]'}`}>
-                    {isUploading ? <><Loader2 className="animate-spin" size={24} /> 正努力傳送中...</> : '再不交就來不及囉！快點我！'}
-                  </button>
-                )}
-              </div>
+                <div class="bg-slate-900 rounded-[2.5rem] p-8 text-white relative overflow-hidden group shadow-2xl">
+                    <div class="relative z-10 space-y-4">
+                        <h3 class="text-xl font-bold flex items-center gap-2">
+                            <i data-lucide="shield-check" class="text-orange-500"></i> 生存秘密武器
+                        </h3>
+                        <p class="text-slate-400 text-sm">在教授要當人的時候，主動出擊去辦公室「深談」，展現求生欲。</p>
+                        <button onclick="showEmergency()" class="bg-orange-500 hover:bg-orange-600 px-6 py-3 rounded-xl font-bold transition-all active:scale-95 flex items-center gap-2">
+                            <i data-lucide="megaphone" class="w-4.5 h-4.5"></i> 啟動「救救學分」模式
+                        </button>
+                    </div>
+                    <i data-lucide="flame" class="absolute -right-8 -bottom-8 w-40 h-40 text-white/5 group-hover:rotate-12 transition-transform"></i>
+                </div>
             </div>
-          </div>
-        )}
-      </main>
+        </div>
 
-      {showEmergencyModal && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-300">
-          <div className="bg-red-600 w-full max-w-md p-8 rounded-[3rem] shadow-2xl text-white text-center space-y-6 animate-in zoom-in-95 duration-300">
-            <div className="flex justify-center"><div className="bg-white/20 p-4 rounded-full animate-bounce"><AlertTriangle size={48} /></div></div>
-            <h2 className="text-4xl font-black italic">SOS!</h2>
-            <div className="bg-white text-red-600 p-6 rounded-2xl text-left space-y-3 font-bold text-sm">
+        <!-- 子頁面：美食分析 -->
+        <div id="sub-food" class="tab-content">
+            <div class="space-y-12 pb-10">
+                <button onclick="backToMain()" class="flex items-center gap-2 text-slate-500 hover:text-orange-600 transition-colors font-bold group">
+                    <i data-lucide="arrow-left" class="w-5 h-5 group-hover:-translate-x-1 transition-transform"></i> 回到主頁
+                </button>
+                <div class="space-y-4">
+                    <h1 class="text-4xl font-black text-slate-900 flex items-center gap-3">
+                        <i data-lucide="utensils-crossed" class="text-orange-500"></i> 晚餐決策矩陣 3.0
+                    </h1>
+                    <p class="text-slate-500 font-medium">工管系專業鑑定：這不僅是胃的戰爭，更是<span class="text-slate-900 font-bold underline">資源分配與作業研究</span>的極致體現。</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-blue-50 p-6 rounded-[2rem] border border-blue-100">
+                        <h3 class="text-blue-700 font-black mb-4 flex items-center gap-2"><i data-lucide="snowflake" class="w-5 h-5"></i> 壽司 (Sushi) 策略分析</h3>
+                        <ul class="space-y-3 text-sm text-blue-900/80 font-medium">
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 shrink-0"></i> 優勢：進食效率高，適合期末考前節省時間。</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-blue-500 mt-0.5 shrink-0"></i> 環境：冷氣通常很強，冷靜思考被當的機率。</li>
+                            <li class="flex items-start gap-2"><i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500 mt-0.5 shrink-0"></i> 風險：盤數增加呈線性成長，荷包失血速度難以控制。</li>
+                        </ul>
+                    </div>
+                    <div class="bg-red-50 p-6 rounded-[2rem] border border-red-100">
+                        <h3 class="text-red-700 font-black mb-4 flex items-center gap-2"><i data-lucide="flame" class="w-5 h-5"></i> 燒肉 (BBQ) 策略分析</h3>
+                        <ul class="space-y-3 text-sm text-red-900/80 font-medium">
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-red-500 mt-0.5 shrink-0"></i> 優勢：蛋白質補充，支撐熬夜趕報告的體力。</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-red-500 mt-0.5 shrink-0"></i> 社交：多人分擔成本，符合經濟規模效應。</li>
+                            <li class="flex items-start gap-2"><i data-lucide="alert-triangle" class="w-4 h-4 text-amber-500 mt-0.5 shrink-0"></i> 外部性：全身油煙味，回宿舍會被室友嫌棄。</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- KPI 展示 -->
+                <div class="bg-white p-8 rounded-[2.5rem] shadow-xl border border-slate-100">
+                    <h3 class="text-xl font-bold mb-8 flex items-center gap-2">
+                        <i data-lucide="bar-chart-3" class="text-orange-500"></i> 關鍵績效指標 (KPI) 對比
+                    </h3>
+                    <div id="kpi-container" class="space-y-8">
+                        <!-- 由 JS 填充 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 子頁面：TWICE -->
+        <div id="sub-twice" class="tab-content">
+            <div class="space-y-12 pb-10">
+                <button onclick="backToMain()" class="flex items-center gap-2 text-slate-500 hover:text-pink-600 transition-colors font-bold group">
+                    <i data-lucide="arrow-left" class="w-5 h-5 group-hover:-translate-x-1 transition-transform"></i> 回到主頁
+                </button>
+                <div class="relative">
+                    <div class="absolute -top-10 -left-10 w-40 h-40 bg-pink-200/30 rounded-full blur-3xl"></div>
+                    <div class="relative space-y-4 text-center md:text-left">
+                        <h1 class="text-4xl font-black text-slate-900 flex items-center justify-center md:justify-start gap-3">
+                            <i data-lucide="heart" class="text-pink-500 fill-pink-500"></i> 靈魂共振：ONCE 記事
+                        </h1>
+                        <p class="text-slate-500 font-medium leading-relaxed italic">
+                            「於現實的洪流中，TWICE 是唯一的救贖。這不僅是音樂的律動，更是青春靈魂在燈海中的一次溫柔回歸。」
+                        </p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-[2rem] shadow-lg border-l-8 border-pink-400 relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <h3 class="text-xl font-black text-slate-800">2025.11.23</h3>
+                            <p class="text-slate-500 text-sm mt-1 font-bold flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-pink-400"></i> 高雄國家體育場 (世運)
+                            </p>
+                            <div class="mt-6 pt-6 border-t border-slate-50 italic text-slate-600 text-sm">「在南臺灣的仲夏夜，綻放的不只是煙火，還有九位成員眼底如星河般的璀璨。」</div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-[2rem] shadow-lg border-l-8 border-orange-300 relative overflow-hidden group">
+                        <div class="relative z-10">
+                            <h3 class="text-xl font-black text-slate-800">2026.03.21</h3>
+                            <p class="text-slate-500 text-sm mt-1 font-bold flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-orange-400"></i> 台北小巨蛋
+                            </p>
+                            <div class="mt-6 pt-6 border-t border-slate-50 italic text-slate-600 text-sm">「於城市的中心吶喊，將所有的煩憂交付給粉色的燈海，那一刻，我們皆在夢境裡永恆。」</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-r from-pink-500 to-orange-400 p-8 rounded-[2.5rem] text-white shadow-2xl">
+                    <h3 class="text-xl font-bold mb-4 flex items-center gap-2">本命宣言 (Bias)</h3>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-white/20 backdrop-blur-md px-6 py-3 rounded-2xl font-bold border border-white/30">九位一體：全團本命</div>
+                        <div class="bg-white/20 backdrop-blur-md px-6 py-3 rounded-2xl font-bold border border-white/30">One in a Million!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 繳作業內容 -->
+        <div id="tab-assignment" class="tab-content">
+            <div class="max-w-2xl mx-auto space-y-8">
+                <div class="text-center space-y-4">
+                    <h2 class="text-4xl font-black text-slate-900">作業生存包</h2>
+                    <p class="text-slate-600 font-medium">把靈魂（作業）傳上來，祈禱教授今天心情很好。</p>
+                </div>
+                <div class="bg-white p-10 rounded-[3rem] border-2 border-dashed border-orange-200 hover:border-orange-400 transition-all shadow-xl">
+                    <div class="flex flex-col items-center justify-center space-y-6">
+                        <div id="upload-icon-container" class="w-24 h-24 rounded-3xl flex items-center justify-center transition-all duration-500 bg-orange-50 text-orange-500">
+                            <i data-lucide="upload" id="upload-icon" class="w-12 h-12"></i>
+                        </div>
+                        <div class="text-center">
+                            <label for="file-upload" class="cursor-pointer group">
+                                <span class="bg-slate-900 text-white px-10 py-4 rounded-2xl font-bold hover:bg-black transition-all inline-block shadow-lg">救命！快選檔案上傳！</span>
+                                <input id="file-upload" type="file" class="hidden" onchange="handleFileChange(event)" />
+                            </label>
+                            <div id="file-info" class="mt-4 text-sm text-slate-400 font-medium italic">再拖下去，教授就要把你的分數歸零了...</div>
+                        </div>
+                        <button id="submit-btn" onclick="submitAssignment()" class="hidden w-full py-5 rounded-2xl font-black text-white transition-all flex items-center justify-center gap-2 shadow-xl bg-gradient-to-r from-orange-500 to-orange-600 hover:scale-[1.02]">
+                            再不交就來不及囉！快點我！
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 緊急彈窗 -->
+    <div id="emergency-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-red-600 w-full max-w-md p-8 rounded-[3rem] shadow-2xl text-white text-center space-y-6">
+            <div class="flex justify-center"><div class="bg-white/20 p-4 rounded-full animate-bounce"><i data-lucide="alert-triangle" class="w-12 h-12"></i></div></div>
+            <h2 class="text-4xl font-black italic">SOS!</h2>
+            <div class="bg-white text-red-600 p-6 rounded-2xl text-left space-y-3 font-bold text-sm">
                 <p>請立即執行以下 SOP：</p>
-                <div className="flex gap-3 pb-2 border-b border-red-50"><span>1.</span> 寫感人 E-mail 給教授</div>
-                <div className="flex gap-3 pb-2 border-b border-red-50"><span>2.</span> Office Hour 出現在教授門口</div>
-                <div className="flex gap-3"><span>3.</span> 下一份報告不准再亂寫</div>
+                <div class="flex gap-3 pb-2 border-b border-red-50"><span>1.</span> 寫感人 E-mail 給教授</div>
+                <div class="flex gap-3 pb-2 border-b border-red-50"><span>2.</span> Office Hour 出現在教授門口</div>
+                <div class="flex gap-3"><span>3.</span> 下一份報告不准再亂寫</div>
             </div>
-            <button onClick={() => setShowEmergencyModal(false)} className="w-full bg-white text-red-600 py-4 rounded-2xl font-black shadow-lg">我會努力！</button>
-          </div>
+            <button onclick="hideEmergency()" class="w-full bg-white text-red-600 py-4 rounded-2xl font-black shadow-lg">我會努力！</button>
         </div>
-      )}
-
-      <footer className="mt-20 py-12 bg-white border-t border-slate-100">
-        <div className="max-w-5xl mx-auto px-4 text-center space-y-4">
-          <p className="text-slate-400 text-sm font-bold tracking-tight">© 2024 陳柏翰 · 屏科大生存戰士</p>
-          <p className="text-[10px] text-slate-300 tracking-widest uppercase font-black italic">No Fs, Just Foods & Idols.</p>
-        </div>
-      </footer>
     </div>
-  );
-};
 
-export default App;
+    <footer class="mt-20 py-12 bg-white border-t border-slate-100">
+        <div class="max-w-5xl mx-auto px-4 text-center space-y-4">
+            <p class="text-slate-400 text-sm font-bold tracking-tight">© 2024 陳柏翰 · 屏科大生存戰士</p>
+            <p class="text-[10px] text-slate-300 tracking-widest uppercase font-black italic">No Fs, Just Foods & Idols.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化 Lucide 圖示
+        lucide.createIcons();
+
+        // --- 路由邏輯 ---
+        let currentTab = 'home';
+
+        function showTab(tabId) {
+            currentTab = tabId;
+            // 隱藏所有分頁與子頁
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            // 顯示指定分頁
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            // 更新 Nav Style
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            const activeLink = document.getElementById(`nav-${tabId}`);
+            if (activeLink) activeLink.classList.add('active');
+            
+            // 關閉手機選單
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        function showSubPage(subId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(`sub-${subId}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToMain() {
+            showTab(currentTab);
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- 緊急彈窗 ---
+        function showEmergency() {
+            document.getElementById('emergency-modal').classList.remove('hidden');
+        }
+
+        function hideEmergency() {
+            document.getElementById('emergency-modal').classList.add('hidden');
+        }
+
+        // --- 作業上傳模擬 ---
+        function handleFileChange(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const iconContainer = document.getElementById('upload-icon-container');
+                const fileInfo = document.getElementById('file-info');
+                const submitBtn = document.getElementById('submit-btn');
+
+                iconContainer.className = "w-24 h-24 rounded-3xl flex items-center justify-center transition-all duration-500 bg-orange-500 text-white shadow-lg rotate-12";
+                fileInfo.innerHTML = `<div class="text-orange-700 font-bold bg-orange-50 px-6 py-2 rounded-full inline-block animate-bounce">目標鎖定：${file.name}</div>`;
+                fileInfo.classList.remove('italic', 'text-slate-400');
+                submitBtn.classList.remove('hidden');
+            }
+        }
+
+        function submitAssignment() {
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="animate-spin w-6 h-6"></i> 正努力傳送中...`;
+            lucide.createIcons();
+
+            setTimeout(() => {
+                btn.innerHTML = `上傳成功！教授應該沒話說了。`;
+                btn.className = "w-full py-5 rounded-2xl font-black text-white transition-all flex items-center justify-center gap-2 shadow-xl bg-green-500";
+            }, 2000);
+        }
+
+        // --- 美食 KPI 動態生成 ---
+        const kpis = [
+            { label: '飽足感 (Satiety)', sushi: 70, bbq: 100, color1: 'bg-blue-400', color2: 'bg-red-400' },
+            { label: '錢包存活率 (Wallet Survival)', sushi: 50, bbq: 30, color1: 'bg-blue-400', color2: 'bg-red-400' },
+            { label: '進食速度 (Throughput)', sushi: 90, bbq: 40, color1: 'bg-blue-400', color2: 'bg-red-400' },
+            { label: '心情愉悅度 (Happiness)', sushi: 80, bbq: 110, color1: 'bg-blue-400', color2: 'bg-red-400' }
+        ];
+
+        const kpiContainer = document.getElementById('kpi-container');
+        kpiContainer.innerHTML = kpis.map(kpi => `
+            <div class="space-y-2">
+                <div class="flex justify-between items-center text-sm font-bold text-slate-600">
+                    <span>${kpi.label}</span>
+                    <span class="text-xs text-slate-400">Sushi vs BBQ</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="relative h-4 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="absolute top-0 left-0 h-full ${kpi.color1}" style="width: ${kpi.sushi}%"></div>
+                        <span class="absolute right-2 top-0 text-[10px] leading-4 font-black text-slate-600">SUSHI ${kpi.sushi}</span>
+                    </div>
+                    <div class="relative h-4 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="absolute top-0 left-0 h-full ${kpi.color2}" style="width: ${kpi.bbq}%"></div>
+                        <span class="absolute right-2 top-0 text-[10px] leading-4 font-black text-slate-600">BBQ ${kpi.bbq}</span>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+
+    </script>
+</body>
+</html>
